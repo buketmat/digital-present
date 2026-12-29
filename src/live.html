@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--HEAD-->
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2a1e0c;--deep:#80590f;--soft:#6d5d43;--line:#e4d8bd;--bg:#f7f0e0;--w:#fffdf8;--y:#d9b65c;--sky:#efdfb6;--dark:#3b2409;--foil:linear-gradient(115deg,#c79a3a,#edd48f 42%,#cfa548 68%,#b98a2b);--serif:"Bodoni Moda",Didot,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Helvetica Neue",sans-serif;overflow-x:clip}
+p,h1,h2,h3{margin:0}
+h1{font:400 clamp(46px,8.4vw,108px)/1 var(--serif);letter-spacing:-.025em;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+h1:focus{outline:0}
+h2{font:400 30px/1.1 var(--serif);margin-bottom:18px}
+button,input,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;min-height:44px;border:1px solid var(--ink);border-radius:4px;background:transparent;padding:8px 18px;font-weight:500;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s}
+button:hover,.btn:hover{background:var(--ink);color:var(--w)}
+:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.go{background:var(--foil);border-color:transparent;color:var(--ink);font-weight:600;min-height:52px;padding-inline:30px}
+label,.lab{font-size:14px;color:var(--soft);display:block;margin-bottom:2px}
+input,textarea{width:100%;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;font-size:17px}
+textarea{resize:vertical;display:block}
+.hint{font-size:14px;color:var(--soft);margin-top:6px}
+#bar{background:var(--w);border-bottom:1px solid var(--line)}
+#bar>div{max-width:1240px;margin:auto;padding:16px max(16px,3vw) 0}
+#bar>#brand{max-width:none;padding:0;background:var(--dark);position:relative;overflow:hidden}
+#brand img{position:absolute;width:1040px;max-width:none;right:0;top:-68px;-webkit-mask:linear-gradient(90deg,#0000,#000 45%);mask:linear-gradient(90deg,#0000,#000 45%)}
+@media(min-width:1500px){#brand img{right:calc(50% - 750px);-webkit-mask:linear-gradient(90deg,#0000,#000 45%,#000 80%,#0000);mask:linear-gradient(90deg,#0000,#000 45%,#000 80%,#0000)}}
+#brand div{position:relative;max-width:1240px;height:236px;margin:auto;padding:0 max(16px,3vw);display:flex;flex-direction:column;justify-content:center;gap:12px}
+#brand a{font:400 clamp(40px,5.6vw,72px)/1 var(--serif);letter-spacing:-.02em;color:var(--w);text-decoration:none;align-self:flex-start}#brand p{color:#f6e8c6;font-size:18px}
+#who{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:12px 28px;align-items:end}
+#occ{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
+#occ button{font-size:14px;padding:0;border:0;color:var(--soft);background:none}
+#occ button:hover{color:var(--ink);text-decoration:underline}
+#occ [aria-pressed=true]{color:var(--ink);font-weight:600}
+#add{display:flex;flex-wrap:wrap;gap:0 4px;border-top:1px solid var(--line);margin-top:4px;padding-block:6px;align-items:center}
+#add span{font-size:14px;color:var(--soft);margin-right:10px}
+#add button{border:0;padding:4px 11px;gap:7px;font-size:15px}
+#add svg{width:20px;height:20px;flex:none}
+main{max-width:1240px;margin:auto;padding:0 max(16px,3vw) 32px}
+#page header{padding:clamp(40px,7vw,88px) 0 clamp(28px,4vw,52px);text-align:center}
+.by{font:italic 400 21px/1.3 var(--serif);margin-top:16px}
+#on{display:block;margin-top:8px;color:var(--soft);font-size:16px}#on[hidden]{display:none}
+#board{columns:3 280px;column-gap:20px}
+.card{break-inside:avoid;padding-bottom:20px;position:relative}
+.in{background:var(--w);border-radius:3px;overflow:hidden;overflow-wrap:anywhere;position:relative}
+.pad{padding:22px 24px 24px}
+.card h3{font:400 28px/1.12 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.card h3+p{margin-top:8px;color:var(--soft)}
+.kind{font-size:14px;color:var(--soft);margin-bottom:6px}
+.pic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.lnk{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0;border:0;background:none;color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.lnk:hover{background:none;color:inherit;text-decoration-thickness:2px}
+.song .row{display:grid;grid-template-columns:42% 1fr;align-items:stretch}
+.song .in{background:var(--foil)}.movie .in{background:var(--dark);color:var(--w)}
+.song .pic{height:100%;min-height:170px;aspect-ratio:auto}
+.song .pad{padding:20px;align-self:center}.song h3{font-size:25px}
+.song .kind{color:var(--ink)}.movie .kind,.movie .card h3+p,.movie h3+p{color:#f6e8c6}
+.youtube a{display:block;color:inherit;text-decoration:none}
+.shot{position:relative}
+.shot i{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:var(--w);display:grid;place-items:center;transition:transform .25s}
+.youtube a:hover i{transform:scale(1.08)}
+.shot i::after{content:"";border:solid transparent;border-width:10px 0 10px 16px;border-left-color:var(--ink);margin-left:5px}
+.riddle .in{background:var(--sky)}.riddle .kind{color:var(--ink)}
+.answer{font:italic 400 32px/1.1 var(--serif);margin-top:18px;padding-top:16px;border-top:1px solid var(--ink)}
+.wyr .opt{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;min-height:68px;justify-content:space-between;text-align:left;padding:14px 24px;font-size:17px;line-height:1.35}
+.wyr .opt:hover{background:var(--bg);color:var(--ink)}
+.wyr .opt[aria-pressed=true]{background:var(--foil);color:var(--ink)}
+.wyr small{font-size:14px;flex:none}
+.cap{padding:18px 24px;font:400 22px/1.25 var(--serif);text-wrap:balance}
+.meme .lnk{margin:0 24px 14px}
+.meme .pic{aspect-ratio:auto;max-height:440px}
+.plain .in{background:var(--sky)}.plain h3{font-size:42px;line-height:1.02}.plain .kind,.plain h3+p{color:var(--ink)}
+.fact .in{background:var(--dark);color:var(--w)}.fact .kind{color:#f1dda6}
+.quote .in{background:var(--foil)}.quote .pad{padding:34px 28px}
+.quote h3{font-size:34px;line-height:1.1}.quote h3+p{color:var(--ink);margin-top:18px}
+.note p{font:italic 400 23px/1.4 var(--serif);white-space:pre-line}.note p+p{font:500 16px/1.4 Figtree,sans-serif;margin-top:14px}
+.sticker .seal{text-align:center;padding:26px 0}
+.seal svg{width:176px;max-width:70%;display:inline-block}
+.ed{position:absolute;top:10px;right:10px;z-index:1;background:var(--w);border-color:var(--line);color:var(--ink);font-size:14px;min-height:44px;padding:4px 14px}
+@media(hover:hover){.ed{opacity:0;transition:opacity .2s}.card:hover .ed,.ed:focus-visible{opacity:1}}
+.end{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+#empty{text-align:center;font:italic 400 24px/1.4 var(--serif);padding:20px 0 60px}
+.pop{animation:pop .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*.09s)}
+@keyframes pop{from{transform:translateY(60px)}}
+#cover{position:fixed;inset:0;z-index:5;background:#3b2409;color:var(--w);overflow:auto;display:grid;align-items:center}
+#cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#3b2409e6 30%,#3b240900 68%)}
+#cover>div{position:relative;z-index:2;padding:40px 6vw;width:60vw}#cover h1{text-align:left;font-size:clamp(46px,7.4vw,112px)}
+#cover .go{background:var(--w);color:var(--ink);border-color:var(--w);margin-top:26px}
+dialog{border:0;border-radius:4px;background:var(--w);color:var(--ink);width:min(500px,calc(100vw - 24px));padding:30px;max-height:92vh}
+dialog::backdrop{background:#2a1e0ca6}
+.f{margin-bottom:20px}
+#err{color:#a12a12;font-weight:500;margin-bottom:12px}
+.acts{position:sticky;bottom:-30px;margin:0 -30px -30px;padding:14px 30px 22px;background:var(--w);display:flex;gap:10px;flex-wrap:wrap}.acts .go{flex:1}
+#wait:not(:empty){margin-bottom:16px}
+#ways{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin-bottom:20px}
+#ways button{border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--soft)}#ways button:hover{background:none;color:var(--ink)}
+#ways [aria-pressed=true]{color:var(--ink);font-weight:600;border-color:#c79a3a}
+.full{width:100%;margin-bottom:12px}
+#apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}#apps .btn{padding-inline:6px;background:var(--foil);border-color:transparent;font-weight:600;color:var(--ink)}
+#wMail .hint .lnk{font-size:14px;margin:0}#mErr{color:#a12a12;font-weight:500}#mErr{margin:8px 0 0}
+#dock{position:sticky;bottom:-30px;background:var(--w);padding:10px 0 12px;border-top:1px solid var(--line)}#wMail .f{margin-bottom:14px}#wMail .hint{margin:0}
+.quiet{gap:0 14px;display:flex;justify-content:space-between}.quiet .lnk{margin:0}
+#manage:not([hidden]){margin-top:30px}#manage{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}
+.wide{width:min(860px,calc(100vw - 24px))}
+.find{margin-bottom:6px;display:flex;gap:14px;align-items:end}.find input{flex:1}.find button{flex:none}
+#shelf small{color:var(--soft);font-size:14px;line-height:1.35;margin-top:3px}
+input[type=file]{font-size:15px}input::file-selector-button{font:500 14px Figtree,sans-serif;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:4px;padding:5px 12px;margin-right:10px}
+.wide .f:has(#f-top){grid-column:span 2}@media(max-width:560px){.wide .f:has(#f-top){grid-column:auto}}
+#cats{display:flex;flex-wrap:wrap;gap:0 20px}
+#cats button{border:0;padding:0;font-size:15px;color:var(--soft);background:none}
+#cats button:hover{color:var(--ink);text-decoration:underline}
+#cats [aria-pressed=true]{color:var(--ink);font-weight:600}
+#shelf{display:grid;gap:10px;max-height:40vh;overflow-y:auto;padding:4px;margin:4px 0 20px;border-block:1px solid var(--line);grid-template-columns:repeat(auto-fill,minmax(118px,1fr));align-content:start}
+#shelf button{border-color:transparent;padding:10px;font-weight:400}
+#shelf button:hover{background:var(--bg);color:var(--ink)}
+#shelf [aria-pressed=true]{border-color:var(--deep);background:var(--bg)}
+#shelf svg{width:100%}
+#shelf.meme{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+#shelf.meme button{flex-direction:column;justify-content:flex-start;text-align:left;align-items:stretch;gap:8px;font-size:15px;line-height:1.3}
+#shelf.meme img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 18%;border-radius:2px}
+#shelf.text{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+#shelf.text button{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;text-align:left;line-height:1.35;border-color:var(--line);padding:12px 14px}
+#shelf.text [aria-pressed=true]{border-color:var(--deep)}
+#shelf em{font:italic 400 16px/1.3 var(--serif);color:var(--deep)}
+.wide #fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px}
+footer a{color:inherit;margin-right:10px}
+#gone{text-align:center;padding:22vh 20px}#gone h1{font-size:clamp(40px,6vw,72px)}#gone p{margin:18px 0 26px}
+.shot iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.youtube button.vid{display:block;width:100%;padding:0;border:0;border-radius:0;background:none;text-align:left}.youtube .vid:hover{background:none;color:inherit}.youtube .vid:hover i{transform:scale(1.08)}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:0 16px 28px}
+@media(min-width:1000px){#add{flex-wrap:nowrap;justify-content:space-between;gap:0}#add span{margin:0}#add button{flex-direction:column;gap:3px;padding:8px 6px;font-size:14px;white-space:nowrap}#lucky{color:var(--deep);font-weight:600}}
+@media(max-width:760px){#brand img{width:540px;right:-62px;top:-28px}#brand div{height:168px;gap:8px}#brand a{font-size:36px}#brand p{font-size:15px;line-height:1.4;max-width:210px}#cover{align-items:end}#cover img{height:74%;object-position:77% 50%}#cover::before{background:linear-gradient(#3b240900 40%,#3b2409 72%)}#cover>div{width:auto;text-align:center;padding:20px 20px 6vh}#cover h1{text-align:center}#who{grid-template-columns:1fr 1fr}#who div:first-child,#who .go{grid-column:1/-1}#add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#add span{grid-column:1/-1}#add button{justify-content:flex-start;padding:4px 0;font-size:14px;line-height:1.2;text-align:left}.acts .go{flex:1 0 100%}.acts button{flex:1}dialog{padding:22px}#dock{bottom:-22px}.acts{bottom:-22px;margin:0 -22px -22px;padding:12px 22px 18px;flex-wrap:nowrap}.acts .go{flex:2 1 auto!important;padding-inline:12px}#shelf.meme{grid-template-columns:1fr 1fr!important;gap:4px}#cats{flex-wrap:nowrap;overflow-x:auto}#cats button{flex:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="bar"><div id="brand"><img src="/img/cover.jpg" alt=""><div><a href="/">Digital Present</a><p>Make a unique board that will be remembered. Send it by link or email.</p></div></div><div>
+  <div id="who">
+    <div><label for="msg">Headline</label><input id="msg" maxlength="40" autocomplete="off"></div>
+    <div><label for="to">For</label><input id="to" maxlength="24" autocomplete="off" placeholder="Their name"></div>
+    <div><label for="from">From</label><input id="from" maxlength="40" autocomplete="off" placeholder="Your name"></div>
+    <button class="go" id="send">Send the board</button>
+  </div>
+  <div id="occ" role="group" aria-label="Occasion"></div>
+  <div id="add" role="group" aria-label="Add to the board"></div>
+</div></div>
+<section id="gone" hidden><h1 tabindex="-1" id="goneT"></h1><p id="goneP"></p><a class="btn" href="/">Make a board</a></section>
+<section id="cover" hidden><img alt="" id="coverArt"><div>
+  <h1 tabindex="-1" id="coverT"></h1><p class="by" id="coverP"></p><button class="go" id="openIt">Open your board</button>
+</div></section>
+<main><section id="page">
+  <header><h1 tabindex="-1" id="head"></h1><p class="by" id="by"></p><time id="on" hidden></time></header>
+  <p id="empty" hidden>Nothing here yet. Start with a song or a note.</p>
+  <div id="board"></div>
+  <div class="end"><button class="go" id="mine" hidden>Make one back</button><button id="edit" hidden>Back to editing</button><button class="lnk" id="wipe">Clear the board</button></div>
+</section></main>
+<footer id="foot"><a href="/">Digital Present</a><span id="footT"></span></footer>
+
+<dialog id="dlg" aria-labelledby="dT"><form id="form" novalidate>
+  <h2 id="dT"></h2><div id="lib"></div><div id="fields"></div><p id="err" role="alert" hidden></p>
+  <div class="acts"><button class="go" id="save">Put it on the board</button><button type="button" id="cancel">Cancel</button></div>
+  <div id="manage"><button type="button" class="lnk" data-m="up">Move earlier</button><button type="button" class="lnk" data-m="down">Move later</button><button type="button" class="lnk" data-m="del">Remove</button></div>
+</form></dialog>
+<dialog id="sent" aria-labelledby="sT">
+  <h2 id="sT"></h2>
+  <p id="wait" role="status"></p><button class="go full" id="again" hidden>Try again</button>
+  <div id="ready" hidden>
+  <div id="ways" role="group" aria-label="How to send"><button type="button" data-w="link">Share a link</button><button type="button" data-w="mail">Send by email</button></div>
+  <div id="wLink">
+    <div class="f"><label for="url">Board link</label><input id="url" readonly><p class="hint">Paste it into Slack, Teams or a message.</p></div>
+    <button class="go full" id="copy">Copy link</button>
+  </div>
+  <div id="wMail" hidden>
+    <div class="f"><label for="mTo">Their email address</label><input id="mTo" type="email" multiple autocomplete="off" placeholder="name@company.com"><p class="hint">For several people, put a comma between addresses.</p></div>
+    <div class="f"><label for="mSub">Subject</label><input id="mSub" maxlength="120" autocomplete="off"></div>
+    <div class="f"><label for="mBody">Message</label><textarea id="mBody" rows="6" maxlength="1200"></textarea></div>
+    <p class="hint"><button type="button" class="lnk" id="mCopy">Copy the email text</button></p>
+    <div id="dock"><p class="lab">Open in, then press Send there</p>
+    <div id="apps"><a class="btn" data-app="gmail" target="_blank" rel="noopener">Gmail</a><a class="btn" data-app="outlook" target="_blank" rel="noopener">Outlook</a><a class="btn" data-app="app">Email app</a></div><p id="mErr" role="alert" hidden></p></div>
+  </div>
+  </div>
+  <div class="quiet"><button class="lnk" id="see"></button><button class="lnk" id="drop">Delete</button><button class="lnk" id="shut">Close</button></div>
+</dialog>
+
+<script>{
+const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sv=(b,v='0 0 200 200')=>`<svg viewBox="${v}" aria-hidden="true">${b}</svg>`;
+const LB=/*LIBRARY*/{},LK={riddle:['q','a'],quote:['q','a'],wyr:['a','b'],fact:['text'],movie:['title','why'],place:['where','why'],food:['name','order'],song:['title','link'],note:['text'],sticker:['pick','sub'],meme:['pic','top']};
+const LL=Object.fromEntries(Object.entries(LB).map(([k,d])=>[k,Object.entries(d).flatMap(([c,l])=>l.map(x=>({c,v:x.split('|')})))]));
+const seal=(t,sub,bg,fg,shape)=>sv((shape==='oval'?`<ellipse cx="100" cy="100" rx="97" ry="66" fill="${bg}"/><ellipse cx="100" cy="100" rx="89" ry="58" fill="none" stroke="${fg}"/>`:shape==='stamp'?`<rect x="8" y="42" width="184" height="116" rx="4" fill="${bg}"/><rect x="16" y="50" width="168" height="100" fill="none" stroke="${fg}" stroke-dasharray="5 4"/>`:shape==='ticket'?`<path d="M6 46h188v36a18 18 0 0 0 0 36v36H6v-36a18 18 0 0 0 0-36z" fill="${bg}"/><path d="M30 56h140M30 144h140" stroke="${fg}"/>`:shape==='burst'?`<path d="${Array.from({length:48},(_,i)=>{const a=i*Math.PI/24,d=i%2?86:97;return (i?'L':'M')+(100+d*Math.cos(a)).toFixed(1)+' '+(100+d*Math.sin(a)).toFixed(1)}).join('')}z" fill="${bg}"/><circle cx="100" cy="100" r="79" fill="none" stroke="${fg}"/>`:shape==='scallop'?`<path d="${Array.from({length:24},(_,i)=>{const p=k=>{const a=k*Math.PI/12;return (100+88*Math.cos(a)).toFixed(1)+' '+(100+88*Math.sin(a)).toFixed(1)};return (i?'':'M'+p(0))+'A11.6 11.6 0 0 1 '+p(i+1)}).join('')}z" fill="${bg}"/><circle cx="100" cy="100" r="79" fill="none" stroke="${fg}"/>`:`<circle cx="100" cy="100" r="96" fill="${bg}"/><circle cx="100" cy="100" r="88" fill="none" stroke="${fg}"/>`)+`<g fill="${fg}" text-anchor="middle"><text x="100" y="108" font-family="Bodoni Moda,Didot,Georgia,serif" font-style="italic" font-size="${t.length>14?19:t.length>12?22:t.length>10?25:t.length>8?28:t.length>6?34:42}">${t}</text><text x="100" y="132" font-family="Figtree,sans-serif" font-size="13">${sub}</text></g>`);
+const ST={};
+const inks=[['#cfa043','#2a1e0c'],['#e3c675','#2a1e0c'],['#ecdcb4','#2a1e0c'],['#3b2409','#f1dda6'],['#fffdf8','#80590f'],['#8a5a12','#fffdf8']],forms=['scallop','','oval','stamp','burst','ticket'];
+LL.sticker.forEach(({v:[n,sub]},i)=>{ST[n]=seal(n,sub,...inks[(i*5+(i/6|0))%6],n.length>10?['oval','stamp','ticket','scallop'][i%4]:forms[i%6])});
+const PH=/*PHOTOS*/{};
+const pic=(k,alt='')=>`<img class="pic" src="${PH[k]}" alt="${alt}">`;
+const g=(b)=>sv(`<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${b}</g>`,'0 0 32 32');
+const T={
+ song:{n:'Song',i:g('<path d="M12 24V7l14-3v17"/><circle cx="8.500" cy="24" r="3.500"/><circle cx="22.500" cy="21" r="3.500"/>'),f:[['title','Song name','text'],['link','Song link','url','Spotify, Apple Music or YouTube. Leave it empty for our birthday tune, which plays on the board.']]},
+ youtube:{n:'YouTube',i:g('<rect x="3" y="7" width="26" height="18" rx="5"/><path d="M13.500 12v8l6.500-4z" fill="currentColor"/>'),f:[['link','YouTube link','url'],['title','What should it say?','text']]},
+ meme:{n:'Meme',i:g('<rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="5.500"/><circle cx="22.500" cy="9.500" r=".8"/>'),f:[['top','Top text','text'],['file','Or use your own picture','image/*'],['bottom','Bottom text','text'],['link','Instagram link','url','Optional']]},
+ sticker:{n:'Sticker',i:g('<path d="M28 16A12 12 0 1 0 16 28zM28 16c-7 0-12 5-12 12"/><path d="M11 12v1M19 12v1"/>'),f:[]},
+ riddle:{n:'Riddle',i:g('<path d="M10 11a6 6 0 1 1 9 5.200c-2 1.200-3 2.300-3 4.800M16 26v.2"/>'),f:[['q','Riddle','area'],['a','Answer','text']]},
+ wyr:{n:'Would you rather',i:g('<path d="M16 28V16L6 6M16 16L26 6M6 12V6h6M20 6h6v6"/>'),f:[['a','This','text'],['b','Or this','text']]},
+ place:{n:'Vacation',i:g('<path d="M16 29S6 19 6 12.500a10 10 0 0 1 20 0C26 19 16 29 16 29z"/><circle cx="16" cy="12.500" r="3.500"/>'),f:[['where','Where should they go?','text','We add a map button for you.'],['why','Why?','text'],['file','Photo','image/*','Optional.']]},
+ food:{n:'Restaurant',i:g('<path d="M9 4v24M5 4v7a4 4 0 0 0 8 0V4M23 28V4c-4 2-5 7-5 13h5"/>'),f:[['name','Restaurant','text'],['city','City or area','text','Used for the map button.'],['order','What should they order?','text'],['file','Photo','image/*','Optional.']]},
+ movie:{n:'Movie',i:g('<rect x="4" y="12" width="24" height="16" rx="2"/><path d="M4 12l1-6 23-3v5L4 12M12 5l3 5M20 4l3 5"/>'),f:[['title','Movie','text'],['why','Why this one?','text'],['link','Trailer link','url','Optional, from YouTube.']]},
+ fact:{n:'Fact',i:g('<path d="M16 3v3M5 14H2M30 14h-3M8 6L6 4M24 6l2-2M12 24h8M13 28h6"/><path d="M12 24c0-4-4-5-4-10a8 8 0 0 1 16 0c0 5-4 6-4 10"/>'),f:[['text','The fact','area','Pick one above, or write your own.']]},
+ quote:{n:'Quote',i:g('<path d="M13 9c-5 1-8 5-8 10v4h8v-8H8M27 9c-5 1-8 5-8 10v4h8v-8h-5"/>'),f:[['q','Quote','area'],['a','Who said it','text']]},
+ note:{n:'Note',i:g('<path d="M5 5h22v16l-7 7H5zM27 21h-7v7M10 11h12M10 16h8"/>'),f:[['text','Your note','area'],['by','Signed by','text']]}
+};
+const occ=['Happy birthday','Congratulations','Thank you','Welcome','Good luck'];
+const sample=()=>({msg:'Happy birthday',to:'',from:'',items:[
+ {t:'song',title:'Happy Birthday'},{t:'wyr',a:'Never write another email',b:'Never join another call'},{t:'sticker',pick:'Legend'},
+ {t:'riddle',q:'What goes up but never comes down?',a:'Your age'},{t:'quote',q:'With mirth and laughter let old wrinkles come.',a:'William Shakespeare, The Merchant of Venice'},
+ {t:'meme',pic:'hamster',top:'I heard there was cake',bottom:''},{t:'fact',text:LB.fact.Birthdays[0]}]});
+const got=location.pathname.startsWith('/b/')?location.pathname.slice(3).replace(/\/$/,''):'';
+let s=sample(),opened=false,draft=null,at=-1;
+const url=(u)=>{try{const x=new URL(/^https?:\/\//i.test(u)?u:'https://'+u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x:null}catch{return null}};
+const host=(u,d)=>{const x=url(u);return !!x&&d.some(h=>x.hostname===h||x.hostname.endsWith('.'+h))};
+const keep=()=>{if(got)return;try{localStorage.setItem('digital-present-1',JSON.stringify(clean()))}catch{}};
+const clean=()=>({...s,items:s.items.map(({mine,shown,...i})=>i)});
+const out=(l,t)=>`<a class="lnk" href="${esc(url(l).href)}" target="_blank" rel="noopener">${t}</a>`;
+const map=q=>`<a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(q)}" target="_blank" rel="noopener">Show on the map</a>`;
+const vid=l=>{const x=url(l);if(!x)return '';const v=x.hostname.endsWith('youtu.be')?x.pathname.slice(1):x.searchParams.get('v')||(x.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/)||[])[1]||'';return /^[\w-]{11}$/.test(v)?v:''};
+const has={place:i=>/lisbon/i.test(i.where),food:i=>/ramen|noodle/i.test(i.name+' '+i.order)};
+const plain=i=>has[i.t]&&!i.file&&!has[i.t](i)?' plain':'';
+const D={
+ song:i=>`<div class="row">${pic('song')}<div class="pad"><p class="kind">A song for you</p><h3>${esc(i.title||'Press play')}</h3>${i.link?out(i.link,'Listen'):'<button class="lnk play" data-a="play">Play</button>'}</div></div>`,
+ youtube:i=>{const v=vid(i.link),b=`<div class="shot">${pic('video')}<i></i></div><div class="pad"><h3>${esc(i.title||'Watch this')}</h3><p>${v?'Play the video':'Watch on YouTube'}</p></div>`;
+  return v?`<button class="vid" data-a="video">${b}</button>`:`<a href="${esc(url(i.link).href)}" target="_blank" rel="noopener">${b}</a>`},
+ meme:i=>`${i.top?`<div class="cap">${esc(i.top)}</div>`:''}${i.file?`<img class="pic" src="${esc(i.file)}" alt="Meme picture">`:pic(PH[i.pic]?i.pic:'meme',i.top?'Meme picture':'Funny picture')}${i.bottom?`<div class="cap">${esc(i.bottom)}</div>`:''}${i.link?out(i.link,'See it on Instagram'):''}`,
+ sticker:i=>`<div class="seal">${ST[i.pick]||ST.Bravo}</div>`,
+ riddle:i=>`<div class="pad"><p class="kind">Riddle</p><h3>${esc(i.q)}</h3>${i.shown?`<div class="answer">${esc(i.a)}</div>`:''}<button class="lnk r" data-a="reveal">${i.shown?'Hide the answer':'Show the answer'}</button></div>`,
+ wyr:i=>`<div class="pad"><h3>Would you rather</h3></div>`+['a','b'].map(k=>`<button class="opt ${k}" data-a="pick" data-k="${k}" aria-pressed="${i.mine===k}">${esc(i[k])}${i.mine===k?'<small>Your pick</small>':''}</button>`).join(''),
+ place:i=>`${i.file?`<img class="pic" src="${esc(i.file)}" alt="Photo of ${esc(i.where)}">`:has.place(i)?pic('place'):''}<div class="pad tip"><p class="kind">Your next vacation</p><h3>${esc(i.where)}</h3>${i.why?`<p>${esc(i.why)}</p>`:''}${map(i.where)}</div>`,
+ food:i=>`${i.file?`<img class="pic" src="${esc(i.file)}" alt="Photo of ${esc(i.name)}">`:has.food(i)?pic('food'):''}<div class="pad tip"><p class="kind">Go eat here</p><h3>${esc(i.name)}</h3>${i.order?`<p>${esc(i.order)}</p>`:''}${map([i.name,i.city].filter(Boolean).join(', '))}</div>`,
+ movie:i=>`${pic('movie')}<div class="pad tip"><p class="kind">Watch this tonight</p><h3>${esc(i.title)}</h3>${i.why?`<p>${esc(i.why)}</p>`:''}${i.link?out(i.link,'Watch the trailer'):''}</div>`,
+ fact:i=>`<div class="pad"><p class="kind">Did you know?</p><h3>${esc(i.text)}</h3></div>`,
+ quote:i=>`<div class="pad"><h3>“${esc(i.q)}”</h3>${i.a?`<p>${esc(i.a)}</p>`:''}</div>`,
+ note:i=>`<div class="pad"><p>${esc(i.text)}</p>${i.by?`<p>${esc(i.by)}</p>`:''}</div>`
+};
+const isOpen=()=>!!got||location.hash==='#open';
+const name=()=>s.to.trim();
+const drawBoard=(pop)=>{const o=isOpen();
+ $('board').innerHTML=s.items.map((i,n)=>`<article class="card ${i.t}${plain(i)}${pop?' pop':''}" style="--i:${n}" data-n="${n}"><div${i.t==='sticker'?` role="img" aria-label="${esc(i.pick)} sticker"`:' class="in"'}>${D[i.t](i)}</div>${o?'':`<button class="ed" data-a="edit" aria-label="Edit ${T[i.t].n}">Edit</button>`}</article>`).join('');
+ $('empty').hidden=o||s.items.length>0;$('wipe').hidden=o||!s.items.length};
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+const words=()=>{const on=got?s.on:today();$('on').hidden=!isOpen()||!on;if(on){$('on').dateTime=on;$('on').textContent=new Date(on+'T12:00:00Z').toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})}
+ const h=[s.msg.trim(),name()].filter(Boolean).join(', ');$('head').textContent=h?h+(/[.!?]$/.test(h)?'':'!'):'Your board';
+ $('by').textContent=s.from.trim()?'From '+s.from.trim():'';
+ $('occ').innerHTML=occ.map(t=>`<button aria-pressed="${t===s.msg}">${t}</button>`).join('')};
+const show=(focus,pop)=>{const o=isOpen(),c=o&&!opened;stop();
+ $('cover').hidden=!c;$('page').hidden=c;$('bar').hidden=o;$('mine').hidden=!o;$('edit').hidden=!o||!!got;$('wipe').hidden=o||!s.items.length;$('footT').textContent=got?'Anyone with this link can open this board.':'Anyone with the link can open a board you send.';if(got)document.title=name()?`A present for ${name()}`:'A present for you';
+ $('coverArt').src=/birthday/i.test(s.msg)?PH.cover:PH.video;$('coverT').textContent=name()?`${name()}, this is for you`:'This is for you';$('coverP').textContent=s.from.trim()?`${s.from.trim()} made you something`:'Somebody made you something';
+ for(const f of ['msg','to','from'])if($(f).value!==s[f])$(f).value=s[f];
+ words();drawBoard(pop);if(focus){scrollTo(0,0);$(c?'coverT':'head').focus({preventScroll:true})}};
+const go=h=>{if(location.hash===h)show(true);else location.hash=h};
+addEventListener('hashchange',()=>show(true));
+
+$('add').innerHTML='<span>Add</span>'+Object.entries(T).map(([k,t])=>`<button data-t="${k}">${t.i}${t.n}</button>`).join('')+`<button id="lucky">${g('<path d="M16 4l2.800 8.200L27 15l-8.200 2.800L16 26l-2.800-8.200L5 15l8.200-2.800zM26 23v6M23 26h6"/>')}Surprise me</button>`;
+for(const f of ['msg','to','from'])$(f).oninput=e=>{s[f]=e.target.value;words();keep()};
+$('occ').onclick=e=>{const b=e.target.closest('button');if(b){s.msg=$('msg').value=b.textContent;words();keep();$('occ').querySelector('[aria-pressed=true]').focus()}};
+
+let L={c:'All',q:''};
+const same=(t,v)=>LK[t].slice(0,t==='sticker'?1:2).every((k,n)=>(draft[k]||'')===(v[n]||''))&&!(t==='meme'&&draft.file);
+const face=(t,v)=>t==='sticker'?ST[v[0]]:t==='meme'?`<img src="${PH[v[0]]}" alt="" loading="lazy"><span>${esc(v[1])}</span>`:t==='wyr'?`<span>${esc(v[0])}</span><em>or</em><span>${esc(v[1])}</span>`:`<span>${esc(v[0])}</span>${v[1]&&t!=='song'?`<small>${t==='riddle'?'Answer: ':''}${esc(v[1])}</small>`:''}`;
+const fill=(d,v)=>{LK[d.t].forEach((k,n)=>{if(k!=='sub')d[k]=v[n]||''});if(d.t==='meme'){d.bottom='';delete d.file}if(d.t==='place'||d.t==='food'){delete d.file;if(d.t==='food')d.city=''}if(d.t==='movie')d.link=''};
+const fresh=(t,cur)=>{const k=LK[t][t==='meme'?1:0],used=new Set(s.items.filter(i=>i.t===t).map(i=>i[k]).concat(cur?cur[k]:[])),n=t==='meme'?1:0;let o=LL[t].filter(x=>!used.has(x.v[n]));if(!o.length)o=LL[t];return o[Math.random()*o.length|0].v};
+const list=()=>{const q=L.q.trim().toLowerCase(),all=LL[draft.t],o=all.map((x,n)=>({...x,n})).filter(x=>(L.c==='All'||x.c===L.c)&&(!q||(x.v.filter(y=>!y.startsWith('http')).join(' ')+' '+x.c).toLowerCase().includes(q)));
+ $('cats').innerHTML=['All',...new Set(all.map(x=>x.c))].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===L.c}">${c}</button>`).join('');
+ $('shelf').innerHTML=o.map(x=>`<button type="button" data-l="${x.n}" aria-pressed="${same(draft.t,x.v)}"${draft.t==='sticker'?` aria-label="${esc(x.v[0])}"`:''}>${face(draft.t,x.v)}</button>`).join('')||'<p class="hint">Nothing matches. Try another word.</p>'};
+const lib=()=>{const on=!!LL[draft.t];$('dlg').classList.toggle('wide',on);L={c:'All',q:''};
+ $('lib').innerHTML=on?`<div class="find"><input id="find" type="search" autocomplete="off" aria-label="Search the library" placeholder="Search ${LL[draft.t].length} ideas"><button type="button" id="another">Surprise me</button></div><div id="cats" role="group" aria-label="Category"></div><div id="shelf" class="${draft.t==='sticker'||draft.t==='meme'?draft.t:'text'}" role="group" aria-label="Library"></div>`:'';if(on)list()};
+$('lib').oninput=e=>{if(e.target.id==='find'){L.q=e.target.value;list()}};
+$('lib').onclick=e=>{if(e.target.id==='another'){read();fill(draft,fresh(draft.t,draft));L={c:'All',q:''};$('find').value='';fields();list();$('shelf').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});return}
+ const c=e.target.closest('[data-c]'),b=e.target.closest('[data-l]');
+ if(c){L.c=c.dataset.c;list();$('shelf').scrollTop=0;$('cats').querySelector('[aria-pressed=true]').focus()}
+ if(b){const n=+b.dataset.l,y=$('shelf').scrollTop;read();
+  fill(draft,LL[draft.t][n].v);
+  fields();list();$('shelf').scrollTop=y;$('shelf').querySelector(`[data-l="${n}"]`).focus({preventScroll:true})}};
+const fields=()=>{const t=T[draft.t];$('err').hidden=true;
+ $('fields').innerHTML=t.f.map(([k,l,ty,h])=>`<div class="f">${`<label for="f-${k}">${l}</label>`+(ty==='area'?`<textarea id="f-${k}" rows="3" maxlength="300">${esc(draft[k])}</textarea>`:ty.includes('*')?`<input id="f-${k}" type="file" accept="${ty}">${draft[k]?'<p class="hint">One is added already. Choose another to replace it.</p>':''}`:`<input id="f-${k}" type="text" ${ty==='url'?'inputmode="url" placeholder="https://"':'maxlength="120"'} autocomplete="off" value="${esc(draft[k])}">`)}${h?`<p class="hint">${h}</p>`:''}</div>`).join('')};
+const edit=(t,n)=>{at=n;draft=n<0?{t}:{...s.items[n]};if(n<0){if(t==='note')draft.by=s.from;else if(t==='song')draft.title='Happy Birthday';else if(LL[t])fill(draft,fresh(t))}
+ $('dT').textContent=T[t].n;$('save').textContent=n<0?'Put it on the board':'Save';fields();lib();$('manage').hidden=n<0;$('dlg').showModal()};
+const read=()=>T[draft.t].f.forEach(([k,,ty])=>{const e=$('f-'+k);if(e&&!ty.includes('*'))draft[k]=e.value.trim()});
+const small=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),m=new Image;m.onload=()=>{const k=Math.min(1,900/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};m.onerror=no;m.src=u});
+const bad=t=>{$('err').textContent=t;$('err').hidden=false};
+$('form').onsubmit=async e=>{e.preventDefault();read();const d=draft,F=$('f-file')?.files[0];
+ if(d.t==='youtube'&&!host(d.link,['youtube.com','youtu.be']))return bad('Paste a link from youtube.com or youtu.be.');
+ if(d.t==='song'&&d.link&&!host(d.link,['spotify.com','apple.com','youtube.com','youtu.be','soundcloud.com','deezer.com']))return bad('Paste a link from Spotify, Apple Music, YouTube, SoundCloud or Deezer.');
+ if(d.t==='meme'&&d.link&&!host(d.link,['instagram.com']))return bad('Paste a link from instagram.com.');
+ if(d.t==='place'&&!d.where)return bad('Add a place.');
+ if(d.t==='food'&&!d.name)return bad('Add the restaurant name.');
+ if(d.t==='movie'&&!d.title)return bad('Add the movie name.');
+ if(d.t==='movie'&&d.link&&!host(d.link,['youtube.com','youtu.be']))return bad('Paste a trailer link from YouTube.');
+ if(d.t==='quote'&&!d.q)return bad('Add the quote.');
+ if(d.t==='riddle'&&(!d.q||!d.a))return bad('Add the riddle and its answer.');
+ if(d.t==='wyr'&&(!d.a||!d.b))return bad('Fill in both choices.');
+ if(d.t==='fact'&&!d.text)return bad('Pick a fact or write one.');
+ if(d.t==='note'&&!d.text)return bad('Write a note first.');
+ if(F){try{d.file=await small(F)}catch{return bad('That picture could not be opened. Try a JPG or PNG.')}}
+ delete d.mine;delete d.shown;const n=at<0?0:at;if(at<0)s.items.unshift(d);else s.items[at]=d;
+ $('dlg').close();stop();drawBoard();keep();const c=$('board').children[n];c.style.setProperty('--i',0);c.classList.add('pop');c.scrollIntoView({block:'nearest'})};
+$('manage').onclick=e=>{const m=e.target.dataset.m;if(!m)return;stop();if(m==='del'){s.items.splice(at,1);$('dlg').close();drawBoard();keep();return}const f=at+(m==='up'?-1:1);if(f<0||f>=s.items.length)return;[s.items[at],s.items[f]]=[s.items[f],s.items[at]];at=f;drawBoard();keep()};
+$('cancel').onclick=()=>$('dlg').close();
+const kinds=['riddle','quote','wyr','fact','meme','sticker','movie','place'];let lastKind='';
+const lucky=()=>{const o=kinds.filter(k=>k!==lastKind),t=lastKind=o[Math.random()*o.length|0],d={t};fill(d,fresh(t));s.items.unshift(d);stop();drawBoard();keep();const c=$('board').children[0];c.style.setProperty('--i',0);c.classList.add('pop');c.scrollIntoView({block:'nearest'})};
+$('add').onclick=e=>{const b=e.target.closest('button');if(b)b.id==='lucky'?lucky():edit(b.dataset.t,-1)};
+
+let ac=null,tm=0;
+const stop=()=>{clearTimeout(tm);if(ac){ac.close();ac=null}document.querySelectorAll('.play').forEach(b=>b.textContent='Play')};
+const play=b=>{if(ac)return stop();try{ac=new AudioContext}catch{b.textContent='No sound here';return}
+ b.textContent='Stop';const N=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,1.5],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,2.5]];
+ let t=ac.currentTime+.08;for(const [m,d] of N){const L=d*.46,o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.value=440*2**((m-69)/12);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.3,t+.02);v.gain.exponentialRampToValueAtTime(.001,t+L*.96);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+L);t+=L}
+ tm=setTimeout(stop,(t-ac.currentTime)*1000+200)};
+$('board').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const n=+b.closest('.card').dataset.n,i=s.items[n],a=b.dataset.a,k=b.dataset.k;
+ if(a==='play')return play(b);
+ if(a==='video'){stop();const d=document.createElement('div');d.innerHTML=`<div class="shot"><iframe src="https://www.youtube-nocookie.com/embed/${vid(i.link)}?autoplay=1&rel=0" title="${esc(i.title||'YouTube video')}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div><div class="pad"><h3>${esc(i.title||'Watch this')}</h3><p>${out(i.link,'Open on YouTube')}</p></div>`;b.replaceWith(d);return}if(a==='edit')return edit(i.t,n);
+ let f=n;
+ if(a==='reveal')i.shown=!i.shown;if(a==='pick')i.mine=i.mine===k?null:k;
+ const c=$('board').children[f];c.querySelector('.in').innerHTML=D[i.t](i);keep();
+ const q=c&&(c.querySelector(`[data-a=${a}]${k?`[data-k=${k}]`:''}:not([hidden])`)||c.querySelector('[data-a=edit]'));q?.focus()};
+let sent=null;try{sent=JSON.parse(localStorage.getItem('digital-present-sent'))}catch{}
+const api=async(path,o)=>{let r;try{r=await fetch('/api/boards'+path,o)}catch{throw Error('No connection. Check your internet and try again.')}
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(d.error||(r.status===429?'Too many tries. Wait a minute and try again.':'Something went wrong. Try again.')),{status:r.status});return d};
+let busy=false;
+const save=async()=>{if(busy)return;busy=true;const body=JSON.stringify({...clean(),on:today()});
+ $('sT').textContent=`Wrapping ${name()}'s board`;$('wait').textContent='This takes a few seconds.';$('ready').hidden=$('again').hidden=$('drop').hidden=true;$('see').textContent=`See what ${name()} sees`;if(!$('sent').open)$('sent').showModal();
+ try{if(sent?.body!==body){const d=await api('',{method:'POST',headers:{'Content-Type':'application/json'},body});sent={body,...d};try{localStorage.setItem('digital-present-sent',JSON.stringify(sent))}catch{try{localStorage.removeItem('digital-present-sent')}catch{}}}
+  $('url').value=`${location.origin}/b/${sent.id}`;$('sT').textContent=`${name()}'s board is ready`;$('wait').textContent='';
+  $('mSub').value=$('head').textContent;$('mBody').value=`Hi ${name()},\n\nHere's a little something for you. Open your board:\n${$('url').value}\n\n${s.from.trim()}`.trim();$('mErr').hidden=true;mailLinks();way('link');$('drop').textContent='Delete';$('ready').hidden=$('drop').hidden=false
+ }catch(e){$('sT').textContent='The board was not saved';$('wait').textContent=e.message;$('again').hidden=false}busy=false};
+$('send').onclick=()=>{if(!name()){$('to').focus();$('to').placeholder='Add their name first';return}if(!s.items.length){$('empty').scrollIntoView({block:'center'});return}save()};
+$('again').onclick=save;
+$('drop').onclick=async()=>{const b=$('drop');if(b.textContent!=='Tap again to delete'){b.textContent='Tap again to delete';return}
+ try{await api('/'+sent.id,{method:'DELETE',headers:{'x-board-key':sent.key}})}catch(e){if(e.status!==404){b.textContent='Not deleted. Try again';return}}
+ sent=null;try{localStorage.removeItem('digital-present-sent')}catch{}$('sT').textContent='The board is deleted';$('wait').textContent='Its link no longer opens. Your draft is still here.';$('ready').hidden=b.hidden=true};
+$('wipe').onclick=()=>{const b=$('wipe');if(b.textContent!=='Tap again to clear'){b.textContent='Tap again to clear';setTimeout(()=>b.textContent='Clear the board',3000);return}b.textContent='Clear the board';stop();s.items=[];drawBoard();keep()};
+const clip=async(b,el,txt,was)=>{try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch{el.focus();el.select();b.textContent='Selected. Now press copy'}setTimeout(()=>b.textContent=was,2500)};
+$('copy').onclick=()=>clip($('copy'),$('url'),$('url').value,'Copy link');
+$('mCopy').onclick=()=>clip($('mCopy'),$('mBody'),$('mSub').value+'\n\n'+$('mBody').value,'Copy the email text');
+const way=w=>{$('wLink').hidden=w!=='link';$('wMail').hidden=w!=='mail';document.querySelectorAll('#ways button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w))};
+$('ways').onclick=e=>{const w=e.target.dataset.w;if(w)way(w)};
+const mails=()=>$('mTo').value.split(/[,;\s]+/).filter(Boolean);
+const mailLinks=()=>{const e=encodeURIComponent,to=mails().map(e).join(','),q=`subject=${e($('mSub').value)}&body=${e($('mBody').value.replace(/\r?\n/g,'\r\n'))}`,L={gmail:`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${q.slice(8)}`,outlook:`https://outlook.office.com/mail/deeplink/compose?to=${to}&${q}`,app:`mailto:${to}?${q}`};
+ document.querySelectorAll('#apps a').forEach(a=>a.href=L[a.dataset.app])};
+$('wMail').oninput=()=>{$('mErr').hidden=true;mailLinks()};
+$('apps').onclick=e=>{if(!e.target.closest('a'))return;const m=mails(),x=m.find(a=>!/^[^@]+@[^@]+\.[^@.]+$/.test(a));
+ if(m.length&&!x)return;e.preventDefault();$('mErr').textContent=x?`Check this address: ${x}`:'Add their email address first.';$('mErr').hidden=false;$('mTo').focus()};
+$('shut').onclick=()=>$('sent').close();
+$('see').onclick=()=>{$('sent').close();opened=false;s.items.forEach(i=>{delete i.mine;delete i.shown});go('#open')};
+$('openIt').onclick=()=>{opened=true;show(true,true)};
+$('edit').onclick=()=>go('#make');
+$('mine').onclick=()=>{const f=s.from.trim(),t=name();s={msg:'Thank you',to:f.slice(0,24),from:t,items:[]};if(got){try{localStorage.setItem('digital-present-1',JSON.stringify(s))}catch{}location.href='/'}else{keep();go('#make')}};
+
+const ok=d=>d&&Array.isArray(d.items)&&['msg','to','from'].every(k=>typeof d[k]==='string');
+const good=b=>({...b,on:/^\d{4}-\d\d-\d\d$/.test(b.on)&&!isNaN(new Date(b.on))?b.on:'',items:b.items.filter(i=>T[i?.t]&&(i.t!=='youtube'||url(i.link))&&(!i.link||url(i.link)))});
+const lost=(t,p)=>{$('goneT').textContent=t;$('goneP').textContent=p;$('gone').hidden=false;$('bar').hidden=$('page').hidden=$('cover').hidden=true};
+if(got){$('bar').hidden=$('page').hidden=true;api('/'+encodeURIComponent(got)).then(b=>{if(!ok(b))throw Error();s=good(b);show()}).catch(e=>e.status===404?lost('This board isn\'t here','The link may be incomplete, or the sender deleted the board.'):lost('The board did not open',e.message||'Reload the page to try again.'))}
+else{let b;try{b=JSON.parse(localStorage.getItem('digital-present-1'))}catch{}if(ok(b))s=good(b);show()}
+}</script></body></html>
